@@ -1,0 +1,342 @@
+.cv-document {
+  max-width: 980px;
+  margin: 0 auto;
+  color: var(--site-foreground);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.cv-header {
+  margin-bottom: 56px;
+}
+
+.cv-header__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: start;
+  gap: 36px;
+}
+
+.cv-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.cv-header h1 {
+  margin: 0;
+  color: var(--site-foreground);
+  font-size: clamp(2.8rem, 7.2vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+}
+
+.cv-role {
+  margin: 18px 0;
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.cv-summary {
+  max-width: 75ch;
+  margin: 24px 0 0;
+  font-size: 1.1rem;
+}
+
+.cv-summary a {
+  color: var(--site-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cv-summary a:hover {
+  color: var(--site-foreground);
+}
+
+.cv-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.94rem;
+}
+
+.cv-links a {
+  color: var(--site-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cv-links a:hover {
+  color: var(--site-foreground);
+}
+
+.cv-page a:focus-visible,
+.cv-page button:focus-visible {
+  outline: 2px solid var(--site-primary);
+  outline-offset: 5px;
+}
+
+.cv-section {
+  margin: 0 0 44px;
+  padding-top: 26px;
+  border-top: 1px solid var(--site-border);
+}
+
+.cv-section h2 {
+  margin: 0 0 28px;
+  color: var(--site-foreground);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.cv-section h3 {
+  margin: 0;
+  color: var(--site-foreground);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.cv-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-job {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 32px;
+  padding: 30px 0;
+  border-top: 1px solid var(--site-muted);
+}
+
+.cv-job:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.cv-job:last-child {
+  padding-bottom: 0;
+}
+
+.cv-job__meta {
+  color: var(--site-muted-foreground);
+  font-size: 0.88rem;
+}
+
+.cv-job__meta p {
+  margin: 0 0 6px;
+}
+
+.cv-dates {
+  font-weight: 650;
+}
+
+.cv-job__body > p {
+  margin: 14px 0;
+}
+
+.cv-job__role {
+  margin: 6px 0 0;
+  font-weight: 600;
+}
+
+.cv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-tags li {
+  padding: 5px 12px;
+  border: 1px solid var(--site-border);
+  border-radius: 8px;
+  background: var(--site-accent);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.cv-capabilities {
+  padding-left: 22px;
+}
+
+.cv-capabilities li {
+  margin: 10px 0;
+}
+
+.cv-language-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-references {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-references p {
+  margin: 6px 0 0;
+}
+
+@media (max-width: 700px) {
+  .cv-header__main {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cv-portrait {
+    max-width: 240px;
+  }
+
+  .cv-job {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cv-job__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  .cv-header {
+    margin-bottom: 36px;
+  }
+
+  .cv-references {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html[data-locale='ru'] [data-cv-locale='en'],
+  html[data-locale='en'] [data-cv-locale='ru'],
+  .cv-toolbar {
+    display: none !important;
+  }
+
+  .cv-document {
+    max-width: none;
+    color: #000;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .cv-header {
+    margin-bottom: 20px;
+  }
+
+  .cv-header__main {
+    grid-template-columns: minmax(0, 1fr) 36mm;
+    gap: 8mm;
+  }
+
+  .cv-portrait {
+    border-radius: 3mm;
+  }
+
+  .cv-header h1 {
+    font-size: 26pt;
+  }
+
+  .cv-role {
+    margin: 10px 0;
+    font-size: 14pt;
+  }
+
+  .cv-summary {
+    margin-top: 14px;
+    font-size: 10pt;
+  }
+
+  .cv-section {
+    margin-bottom: 20px;
+    padding-top: 14px;
+  }
+
+  .cv-section h2 {
+    margin-bottom: 16px;
+    font-size: 17pt;
+  }
+
+  .cv-section h3 {
+    font-size: 11pt;
+  }
+
+  .cv-job {
+    display: block;
+    padding: 18px 0;
+  }
+
+  .cv-job__meta {
+    display: block;
+    font-size: 9pt;
+    break-after: avoid;
+  }
+
+  .cv-job__meta p {
+    display: inline;
+    margin-right: 12px;
+  }
+
+  .cv-job__heading,
+  .cv-document h2,
+  .cv-document h3,
+  .cv-document h4 {
+    break-after: avoid;
+  }
+
+  .cv-links,
+  .cv-tags li {
+    font-size: 9pt;
+  }
+
+  .cv-references {
+    display: block;
+  }
+
+  .cv-references li {
+    margin-bottom: 12px;
+  }
+
+  .cv-document p {
+    break-inside: avoid;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .cv-capabilities li,
+  .cv-references li,
+  .cv-section--compact,
+  .cv-job:not(:first-child) {
+    break-inside: avoid;
+  }
+
+  .cv-links a {
+    color: #000;
+  }
+
+  .cv-tags li {
+    background: none;
+  }
+}

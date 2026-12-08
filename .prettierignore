@@ -1,0 +1,4 @@
+dist
+coverage
+.astro
+pnpm-lock.yaml

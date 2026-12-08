@@ -1,0 +1,165 @@
+---
+import { cv, cvJobs } from '../data/cv'
+import type { Locale } from '../lib/locale'
+import '../styles/cv.css'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const copy =
+  locale === 'ru'
+    ? {
+        contacts: 'Контакты',
+        education: 'Образование',
+        experience: 'Опыт работы',
+        languages: 'Языки',
+        present: 'настоящее время',
+        references: 'Рекомендации',
+        skills: 'Навыки',
+      }
+    : {
+        contacts: 'Contacts',
+        education: 'Education',
+        experience: 'Experience',
+        languages: 'Languages',
+        present: 'present',
+        references: 'References',
+        skills: 'Skills',
+      }
+const dateFormatter = new Intl.DateTimeFormat(locale, {
+  month: locale === 'ru' ? 'short' : 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+const formatDate = (value: string) =>
+  dateFormatter.format(new Date(`${value}-01T00:00:00Z`))
+const summary = cv.summary
+const experienceId = `cv-experience-${locale}`
+const skillsId = `cv-skills-${locale}`
+const educationId = `cv-education-${locale}`
+const languagesId = `cv-languages-${locale}`
+const referencesId = `cv-references-${locale}`
+---
+
+<article
+  class="cv-document"
+  data-cv-locale={locale}
+  lang={locale}
+  aria-labelledby={`cv-name-${locale}`}
+>
+  <header class="cv-header">
+    <div class="cv-header__main">
+      <div class="cv-header__info">
+        <h1 id={`cv-name-${locale}`}>{cv.name[locale]}</h1>
+        <p class="cv-role">{cv.role[locale]}</p>
+        <ul class="cv-links cv-contacts" aria-label={copy.contacts}>
+          {
+            cv.contacts.map(({ label, href }) => (
+              <li>
+                <a href={href}>{label}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="cv-summary">
+          {summary.beforeLink[locale]}<a href={summary.blogHref[locale]}
+            >{summary.linkText[locale]}</a
+          >{summary.afterLink[locale]}
+        </p>
+      </div>
+      <img
+        class="cv-portrait"
+        src="/cv/pavel-ermolaev.jpg"
+        alt={cv.name[locale]}
+        width="1280"
+        height="1236"
+        fetchpriority="high"
+      />
+    </div>
+  </header>
+
+  <section class="cv-section" aria-labelledby={experienceId}>
+    <h2 id={experienceId}>{copy.experience}</h2>
+    <ol class="cv-timeline">
+      {
+        cvJobs.map((job) => (
+          <li class="cv-job">
+            <div class="cv-job__meta">
+              <p class="cv-dates">
+                <time datetime={job.start}>{formatDate(job.start)}</time> —{' '}
+                {job.end ? (
+                  <time datetime={job.end}>{formatDate(job.end)}</time>
+                ) : (
+                  copy.present
+                )}
+              </p>
+              <p>{job.location[locale]}</p>
+            </div>
+            <div class="cv-job__body">
+              <header class="cv-job__heading">
+                <h3>{job.employer[locale]}</h3>
+                <p class="cv-job__role">{job.role[locale]}</p>
+              </header>
+              {job.details.map((detail) => (
+                <p>{detail[locale]}</p>
+              ))}
+              {job.links && (
+                <ul class="cv-links">
+                  {job.links.map(({ label, href }) => (
+                    <li>
+                      <a href={href}>{label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="cv-section" aria-labelledby={skillsId}>
+    <h2 id={skillsId}>{copy.skills}</h2>
+    <ul class="cv-tags">{cv.skills.map((skill) => <li>{skill}</li>)}</ul>
+    <ul class="cv-capabilities">
+      {cv.capabilities.map((item) => <li>{item[locale]}</li>)}
+    </ul>
+  </section>
+
+  <section class="cv-section cv-section--compact" aria-labelledby={educationId}>
+    <h2 id={educationId}>{copy.education}</h2>
+    <p class="cv-dates">
+      <time datetime={cv.education.year}>{cv.education.year}</time> · {
+        cv.education.qualification[locale]
+      }
+    </p>
+    <h3>{cv.education.institution[locale]}</h3>
+    <p>{cv.education.field[locale]}</p>
+  </section>
+
+  <section class="cv-section cv-section--compact" aria-labelledby={languagesId}>
+    <h2 id={languagesId}>{copy.languages}</h2>
+    <ul class="cv-language-list">
+      {cv.languages.map((language) => <li>{language[locale]}</li>)}
+    </ul>
+  </section>
+
+  <section class="cv-section" aria-labelledby={referencesId}>
+    <h2 id={referencesId}>{copy.references}</h2>
+    <ul class="cv-references">
+      {
+        cv.references.map((reference) => (
+          <li>
+            <h3>{reference.company[locale]}</h3>
+            <p>
+              {reference.person[locale]} · {reference.role[locale]}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</article>

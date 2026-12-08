@@ -1,0 +1,124 @@
+---
+import { buildMetadataBundle, portraitUrl } from '../lib/metadata'
+import { siteUrl } from '../lib/language-url'
+import '../styles/global.css'
+
+const metadata = buildMetadataBundle()
+const russian = metadata.ru
+const localeData = JSON.stringify(metadata)
+  .replaceAll('<', '\\u003c')
+  .replaceAll('>', '\\u003e')
+  .replaceAll('&', '\\u0026')
+const personJsonLd = JSON.stringify(russian.jsonLd)
+  .replaceAll('<', '\\u003c')
+  .replaceAll('>', '\\u003e')
+  .replaceAll('&', '\\u0026')
+---
+
+<!doctype html>
+<html lang="ru" data-locale="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0066D6" />
+    <title>{russian.title}</title>
+    <meta name="description" content={russian.description} />
+    <link rel="canonical" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="ru" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/?lang=en`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+    <meta property="og:title" content={russian.title} />
+    <meta property="og:description" content={russian.description} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={`${siteUrl}/`} />
+    <meta property="og:image" content={portraitUrl} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="1236" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={russian.title} />
+    <meta name="twitter:description" content={russian.description} />
+    <meta name="twitter:image" content={portraitUrl} />
+    <script
+      is:inline
+      id="cv-person-jsonld"
+      type="application/ld+json"
+      set:html={personJsonLd}
+    />
+    <script
+      is:inline
+      id="cv-locale-data"
+      type="application/json"
+      set:html={localeData}
+    />
+    <script is:inline>
+      ;(() => {
+        try {
+          const params = new URLSearchParams(window.location.search)
+          const locale = params.getAll('lang').includes('en') ? 'en' : 'ru'
+          const root = document.documentElement
+          root.dataset.locale = locale
+          root.lang = locale
+
+          for (const link of document.querySelectorAll(
+            '[data-language-link]',
+          )) {
+            if (link.dataset.languageLink === locale) {
+              link.setAttribute('aria-current', 'page')
+            } else {
+              link.removeAttribute('aria-current')
+            }
+          }
+
+          const raw = document.getElementById('cv-locale-data')?.textContent
+          const data = raw ? JSON.parse(raw)[locale] : null
+
+          if (!data) {
+            return
+          }
+
+          document.title = data.title
+          document
+            .querySelector('meta[name="description"]')
+            ?.setAttribute('content', data.description)
+          for (const selector of [
+            'meta[property="og:title"]',
+            'meta[name="twitter:title"]',
+          ]) {
+            document
+              .querySelector(selector)
+              ?.setAttribute('content', data.title)
+          }
+          for (const selector of [
+            'meta[property="og:description"]',
+            'meta[name="twitter:description"]',
+          ]) {
+            document
+              .querySelector(selector)
+              ?.setAttribute('content', data.description)
+          }
+          document
+            .querySelector('meta[property="og:locale"]')
+            ?.setAttribute('content', locale === 'en' ? 'en_US' : 'ru_RU')
+
+          const jsonLd = document.getElementById('cv-person-jsonld')
+          if (jsonLd) {
+            jsonLd.textContent = JSON.stringify(data.jsonLd)
+              .replaceAll('<', '\\u003c')
+              .replaceAll('>', '\\u003e')
+              .replaceAll('&', '\\u0026')
+          }
+        } catch {
+          // Keep the server-rendered Russian version if selection fails.
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/client'
+    </script>
+  </body>
+</html>

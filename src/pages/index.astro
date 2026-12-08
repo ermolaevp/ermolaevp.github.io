@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import CvTranslation from '../components/CvTranslation.astro'
+---
+
+<BaseLayout>
+  <main class="cv-shell cv-page">
+    <header class="cv-toolbar">
+      <p class="cv-toolbar__eyebrow">
+        <span data-locale-only="ru">Резюме</span>
+        <span data-locale-only="en">CV</span>
+      </p>
+      <div class="cv-toolbar__actions">
+        <nav class="cv-language-switch" aria-label="Язык / Language">
+          <a
+            href="/"
+            data-language-link="ru"
+            aria-label="Русская версия"
+            aria-current="page">RU</a
+          >
+          <a
+            href="/?lang=en"
+            data-language-link="en"
+            aria-label="English version">EN</a
+          >
+        </nav>
+        <button class="cv-print-button" type="button" data-print-cv>
+          <span data-locale-only="ru">Печать резюме</span>
+          <span data-locale-only="en">Print CV</span>
+        </button>
+      </div>
+    </header>
+
+    <CvTranslation locale="ru" />
+    <CvTranslation locale="en" />
+  </main>
+</BaseLayout>
