@@ -63,6 +63,10 @@ describe('CV content', () => {
         job.role,
         job.location,
         ...job.details,
+        ...(job.sections?.flatMap(({ heading, items }) => [
+          heading,
+          ...items,
+        ]) ?? []),
       ]) {
         expect(text[locale].trim()).not.toBe('')
       }
@@ -84,17 +88,24 @@ describe('CV content', () => {
   })
 
   it.each(['ru', 'en'] as const)(
-    'grounds the %s narrative in product ownership, MVP scope, AI delivery, and issue-to-PR work',
+    'grounds the %s narrative in product ownership, MVP scope, and AI delivery',
     (locale) => {
       const summary = `${cv.summary.beforeLink[locale]}${cv.summary.linkText[locale]}${cv.summary.afterLink[locale]}`
       const capabilities = cv.capabilities.map((item) => item[locale]).join(' ')
-      const amitable = cvJobs[0]?.details
+      const amitableJob = cvJobs[0]!
+      const amitable = [
+        ...amitableJob.details,
+        ...(amitableJob.sections?.flatMap(({ heading, items }) => [
+          heading,
+          ...items,
+        ]) ?? []),
+      ]
         .map((item) => item[locale])
-        .join(' ') as string
+        .join(' ')
 
       expect(summary.toLowerCase()).toContain('mvp')
-      expect(summary.toLowerCase()).toContain('issue')
-      expect(summary.toLowerCase()).toContain('pull request')
+      expect(summary).toContain('B2B SaaS')
+      expect(summary).toContain('CRM')
 
       expect(capabilities).toContain('MVP')
       expect(capabilities).toContain('RBAC')
@@ -102,9 +113,18 @@ describe('CV content', () => {
 
       expect(amitable).toContain('RBAC')
       expect(amitable).toContain('Claude')
-      expect(amitable).toContain('Codex')
-      expect(amitable.toLowerCase()).toContain('issue')
-      expect(amitable.toLowerCase()).toContain('pull request')
+      for (const term of [
+        'ChatGPT',
+        'OAuth',
+        'MCP',
+        'Go',
+        'Forgejo',
+        'Kubernetes',
+        'Hermes',
+        'TBD',
+      ]) {
+        expect(amitable).toContain(term)
+      }
     },
   )
 

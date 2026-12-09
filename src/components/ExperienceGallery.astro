@@ -1,0 +1,156 @@
+---
+import type { GalleryItem } from '../data/gallery'
+import type { Locale } from '../lib/locale'
+import '../styles/gallery.css'
+interface Props {
+  items: GalleryItem[]
+  locale: Locale
+}
+const { items, locale } = Astro.props
+const ru = locale === 'ru'
+const copy = {
+  title: ru ? 'Amitable в работе' : 'Amitable in action',
+  previous: ru ? 'Предыдущий скриншот' : 'Previous screenshot',
+  next: ru ? 'Следующий скриншот' : 'Next screenshot',
+  close: ru ? 'Закрыть просмотр' : 'Close viewer',
+  collapse: ru ? 'Свернуть' : 'Collapse',
+  expand: ru ? 'Подробнее' : 'Read more',
+}
+---
+
+<section
+  class="experience-gallery"
+  data-gallery
+  id={`amitable-gallery-${locale}`}
+  aria-label={copy.title}
+>
+  <div class="gallery-heading">
+    <div>
+      <p class="gallery-eyebrow">
+        {
+          ru
+            ? 'Реальный интерфейс · тестовые данные'
+            : 'Real interface · demo data'
+        }
+      </p><h4>{copy.title}</h4>
+    </div>
+    <div class="gallery-controls">
+      <button type="button" data-gallery-scroll="-1" aria-label={copy.previous}
+        >←</button
+      ><button type="button" data-gallery-scroll="1" aria-label={copy.next}
+        >→</button
+      >
+    </div>
+  </div>
+  <div
+    class="gallery-track"
+    data-gallery-track
+    tabindex="0"
+    aria-label={ru
+      ? 'Скриншоты: прокрутите для просмотра'
+      : 'Screenshots: scroll to explore'}
+  >
+    {
+      items.map((item, index) => (
+        <button
+          class="gallery-card"
+          type="button"
+          data-gallery-open={index}
+          aria-label={`${ru ? 'Увеличить' : 'Enlarge'}: ${item.title[locale]}`}
+        >
+          <span class="gallery-card__image">
+            <>
+              <img
+                src={item.src}
+                alt={item.title[locale]}
+                width={item.width ?? 1600}
+                height={item.height ?? 1000}
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="gallery-card__overlay">
+                {item.description[locale]}
+              </span>
+              <span class="gallery-card__zoom" aria-hidden="true">
+                ↗
+              </span>
+            </>
+          </span>
+          <span class="gallery-card__caption">
+            <>
+              <span class="gallery-card__number">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span>{item.title[locale]}</span>
+            </>
+          </span>
+        </button>
+      ))
+    }
+  </div>
+  <dialog
+    class="gallery-dialog"
+    data-gallery-dialog
+    aria-labelledby={`gallery-title-${locale}`}
+  >
+    <div class="gallery-viewer">
+      <div class="gallery-viewer__toolbar">
+        <span data-gallery-counter aria-live="polite"></span><div
+          class="gallery-controls"
+        >
+          <button type="button" data-gallery-previous aria-label={copy.previous}
+            >←</button
+          ><button type="button" data-gallery-next aria-label={copy.next}
+            >→</button
+          ><button type="button" data-gallery-close aria-label={copy.close}
+            >×</button
+          >
+        </div>
+      </div>
+      <div class="gallery-viewer__content">
+        <div class="gallery-viewer__image">
+          <img
+            data-gallery-image
+            src={items[0]?.src}
+            alt=""
+            width="1600"
+            height="1000"
+          />
+        </div>
+        <div class="gallery-viewer__text" data-gallery-text>
+          <div class="gallery-viewer__copy">
+            <p class="gallery-eyebrow">
+              {
+                ru
+                  ? 'Amitable · возможности продукта'
+                  : 'Amitable · product capabilities'
+              }
+            </p><h4 id={`gallery-title-${locale}`} data-gallery-title></h4><p
+              data-gallery-description
+            >
+            </p>
+          </div>
+          <button
+            type="button"
+            class="gallery-toggle"
+            data-gallery-toggle
+            data-collapse-label={copy.collapse}
+            data-expand-label={copy.expand}
+            aria-expanded="true">{copy.collapse}</button
+          >
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <script
+    type="application/json"
+    data-gallery-items
+    set:html={JSON.stringify(
+      items.map((item) => ({
+        src: item.src,
+        title: item.title[locale],
+        description: item.description[locale],
+      })),
+    ).replace(/</g, '\\u003c')}
+  />
+</section>

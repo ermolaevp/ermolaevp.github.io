@@ -60,6 +60,26 @@ assert.ok(
 )
 
 const html = read(indexPath)
+const galleryDocument = new JSDOM(html).window.document
+for (const locale of ['ru', 'en']) {
+  const gallery = galleryDocument.getElementById(`amitable-gallery-${locale}`)
+  assert.ok(gallery, `missing ${locale} gallery`)
+  const cards = gallery.querySelectorAll('[data-gallery-open]')
+  assert.equal(cards.length, 6, `expected six ${locale} gallery cards`)
+  for (const card of cards) {
+    const screenshot = card.querySelector('img')
+    const src = screenshot?.getAttribute('src')
+    assert.ok(src?.startsWith('/cv/amitable/'), 'unexpected gallery asset path')
+    assert.ok(
+      statSync(join(dist, src)).size > 5000,
+      `missing screenshot: ${src}`,
+    )
+    assert.ok(
+      screenshot.getAttribute('alt')?.trim(),
+      'missing screenshot alt text',
+    )
+  }
+}
 
 assert.match(html, /<html[^>]*lang="ru"[^>]*data-locale="ru"/)
 assert.match(html, /data-cv-locale="ru"/)

@@ -1,5 +1,6 @@
 ---
 import { cv, cvJobs } from '../data/cv'
+import ExperienceGallery from './ExperienceGallery.astro'
 import type { Locale } from '../lib/locale'
 import '../styles/cv.css'
 
@@ -105,6 +106,19 @@ const referencesId = `cv-references-${locale}`
               {job.details.map((detail) => (
                 <p>{detail[locale]}</p>
               ))}
+              {job.sections?.map((section) => (
+                <section class="cv-job__section">
+                  <h4>{section.heading[locale]}</h4>
+                  <ul>
+                    {section.items.map((item) => (
+                      <li>{item[locale]}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+              {job.gallery && (
+                <ExperienceGallery items={job.gallery} locale={locale} />
+              )}
               {job.links && (
                 <ul class="cv-links">
                   {job.links.map(({ label, href }) => (

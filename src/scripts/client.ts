@@ -1,3 +1,4 @@
+import { initGalleries } from '../lib/gallery'
 import { buildLanguageUrl } from '../lib/language-url'
 import { getMetrikaController } from '../lib/metrika'
 import { printCv } from '../lib/print'
@@ -25,3 +26,5 @@ document
   ?.addEventListener('click', () => printCv())
 
 getMetrikaController().initialize()
+
+initGalleries()

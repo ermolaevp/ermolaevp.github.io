@@ -1,14 +1,18 @@
+import { amitableGallery, type GalleryItem } from './gallery'
+
 export type Locale = 'ru' | 'en'
 
 export type LocalizedText = Record<Locale, string>
 
 type CvJob = {
+  gallery?: GalleryItem[]
   employer: LocalizedText
   role: LocalizedText
   location: LocalizedText
   start: string
   end: string | null
   details: Array<LocalizedText>
+  sections?: Array<{ heading: LocalizedText; items: Array<LocalizedText> }>
   links?: Array<{ label: string; href: string }>
 }
 
@@ -28,20 +32,20 @@ export const cv = {
   },
   summary: {
     beforeLink: {
-      ru: 'Создаю и развиваю B2B-продукты: отвечаю за продукт от идеи и границ MVP до релиза и развития. Основатель Amitable, B2B SaaS для командной работы с бизнес-данными: определяю приоритеты, формулирую требования и критерии приёмки, принимаю решения о границах первой версии и реализую функции с помощью ИИ-агентов. Разрабатываю AI-Worker — процесс, в котором агент превращает issue в pull request: декомпозиция, согласование плана, реализация, независимое ревью и проверки при сохранении ключевых решений за человеком. Пишу в ',
-      en: 'I build and grow B2B products, owning the product from idea and MVP scope through release and iteration. I founded Amitable, a B2B SaaS for teams working with business data: I set priorities, define requirements and acceptance criteria, decide what belongs in the first version, and ship features with AI agents. I am building AI-Worker, a workflow where an agent turns an issue into a pull request: decomposition, plan approval, implementation, independent review, and checks, with key decisions kept by a human. I write about the product and its development on the ',
+      ru: 'Создаю и развиваю B2B SaaS и CRM — от идеи и определения MVP до релиза и первых клиентов. Соединяю продуктовую работу с разработкой: определяю приоритеты, формулирую требования и довожу функции до работающего результата. Выстраиваю разработку с ИИ-агентами. Есть опыт запуска CRM с нуля, руководства фронтенд-командой и работы в международных командах. О продукте и разработке пишу в ',
+      en: 'I build and grow B2B SaaS and CRM products, from the idea and MVP definition to release and the first customers. I combine product ownership with development: set priorities, define requirements, and deliver working features. I organize development with AI agents. My experience includes launching a CRM from scratch, leading a frontend team, and working in international teams. I write about product and development on the ',
     },
     linkText: {
-      ru: 'блоге Amitable',
-      en: 'Amitable blog',
+      ru: 'блоге',
+      en: 'blog',
     },
     blogHref: {
       ru: 'https://amitable.ru/blog/',
       en: 'https://amitable.ru/en/blog/',
     },
     afterLink: {
-      ru: '. Ранее вместе с backend-разработчиком довёл SberCRM с нуля до первого релиза и клиентов в 2021 году, руководил фронтенд-командой из трёх человек и работал над модулем продаж для индийского рынка.',
-      en: '. Previously, a backend developer and I brought SberCRM from scratch to its first release and customers in 2021. I led a frontend team of three and worked on a sales module for the Indian market.',
+      ru: '.',
+      en: '.',
     },
   } satisfies CvSummary,
   contacts: [
@@ -75,24 +79,24 @@ export const cv = {
       en: 'Own the product end to end, from the idea and MVP scope through release and iteration: set priorities, define requirements and acceptance criteria, plan features, and verify the outcome.',
     },
     {
-      ru: 'Для первой версии Amitable выбрал проверяемый функционал: слой аутентификации, гибкую модель данных и совместное редактирование документов. Управление организациями, пользовательскими правами (RBAC) и рабочими пространствами отложил на второй этап.',
-      en: 'Chose a verifiable first version of Amitable: the authentication layer, a flexible data model, and collaborative document editing. Organization management, user permissions (RBAC), and workspaces were deferred to the second stage.',
+      ru: 'Проектирую модели бизнес-данных и связей, структуру организаций и рабочих пространств, роли и права доступа (RBAC). Настраиваю стадийные процессы, автоматизации и представления данных под задачи команд.',
+      en: 'Design business data models and relationships, organization and workspace structures, roles, and permissions (RBAC). Configure stage-based workflows, automations, and data views around team needs.',
     },
     {
       ru: 'Организую разработку с ИИ-агентами: декомпозиция issue, согласование плана, реализация, независимое ревью и проверка тестами и CI; ключевые решения остаются за человеком.',
       en: 'Organize development with AI agents: issue decomposition, plan approval, implementation, independent review, and verification through tests and CI, with key decisions retained by a human.',
     },
     {
-      ru: 'Развиваю Amitable как B2B SaaS: воронка лидов и заявок по стадиям, встроенный ИИ-ассистент для создания таблиц, автоматизаций и уведомлений, веб-исследования и работы с документами, OAuth MCP-интеграция с Claude и Codex, монетизация токенов и хранилища.',
-      en: 'Grow Amitable as a B2B SaaS: a staged lead and request pipeline, a built-in AI assistant that creates tables, automations, and notifications, performs web research, and works with documents, OAuth MCP integration with Claude and Codex, and token and storage monetization.',
+      ru: 'Разрабатываю публичные каталоги и формы, API для внешних систем и интеграции по MCP с OAuth. Подключаю мессенджеры и электронную почту к бизнес-процессам, встраиваю ИИ-помощников для работы с данными и обработки входящих сообщений.',
+      en: 'Build public catalogs and forms, APIs for external systems, and MCP integrations with OAuth. Connect messaging and email to business workflows and embed AI assistants for working with data and processing incoming messages.',
     },
     {
-      ru: 'Создал SberCRM с нуля вместе с backend-разработчиком и довёл продукт до первых клиентов; руководил фронтенд-командой из трёх человек и работал в международной команде над модулем продаж для индийского рынка.',
-      en: 'Built SberCRM from scratch with a backend developer and brought it to its first customers; led a frontend team of three and worked in an international team on a sales module for the Indian market.',
+      ru: 'Запускаю B2B-продукты с нуля и довожу до первых клиентов. Есть опыт руководства фронтенд-командой из трёх человек и работы в международной команде над CRM и инструментами продаж.',
+      en: 'Launch B2B products from scratch and bring them to their first customers. Have experience leading a frontend team of three and working in an international team on CRM and sales tools.',
     },
     {
-      ru: 'Проектирую модели бизнес-данных, связей и прав доступа под процессы команд; технически понимаю API и интеграции: REST, GraphQL, PostgreSQL, Twilio и Stripe, совместная работа в реальном времени.',
-      en: 'Design business data models, relationships, and permissions around team workflows; understand APIs and integrations: REST, GraphQL, PostgreSQL, Twilio, and Stripe, and real-time collaboration.',
+      ru: 'Разрабатываю фронтенд и серверную часть: React, TypeScript, REST, GraphQL и PostgreSQL. Реализую совместную работу в реальном времени, интеграции с коммуникационными платформами и платёжными сервисами.',
+      en: 'Build frontend and backend functionality with React, TypeScript, REST, GraphQL, and PostgreSQL. Implement real-time collaboration and integrations with communication platforms and payment services.',
     },
   ],
   education: {
@@ -162,6 +166,7 @@ export const cv = {
 
 export const cvJobs: Array<CvJob> = [
   {
+    gallery: amitableGallery,
     employer: { ru: 'Amitable', en: 'Amitable' },
     role: {
       ru: 'Основатель / Product Owner / Руководитель проекта',
@@ -172,27 +177,95 @@ export const cvJobs: Array<CvJob> = [
     end: null,
     details: [
       {
-        ru: 'Основал и развиваю Amitable — B2B SaaS для командной работы с бизнес-данными. Отвечаю за продукт от идеи до релиза: определяю приоритеты, формулирую требования и критерии приёмки, декомпозирую задачи и довожу функциональность до работающего результата.',
-        en: 'Founded and develop Amitable, a B2B SaaS for team collaboration on business data. Own the product from idea to release: set priorities, define requirements and acceptance criteria, break down tasks, and take functionality to a working result.',
+        ru: 'Amitable — B2B SaaS для командной работы с бизнес-данными: бэкенд для хранения и обработки данных с гибкими возможностями их визуализации.',
+        en: 'Amitable is a B2B SaaS for teams working with business data: a backend for storing and processing data with flexible visualization options.',
       },
       {
-        ru: 'Определил границы первой версии: слой аутентификации, гибкая модель данных и совместное редактирование документов. Управление организациями, пользовательскими правами (RBAC) и рабочими пространствами вынес на второй этап, чтобы сначала выпустить проверяемый и тестируемый продукт.',
-        en: 'Defined the first-version scope: the authentication layer, a flexible data model, and collaborative document editing. Organization management, user permissions (RBAC), and workspaces moved to the second stage so that a verifiable, testable product could ship first.',
-      },
-      {
-        ru: 'Развиваю продукт для работы с лидами и заявками по стадийной модели. Встроенный ИИ-ассистент создаёт таблицы, автоматизации и уведомления, выполняет веб-исследования и помогает работать с документами; добавил OAuth MCP-интеграцию с Claude и Codex и монетизацию токенов и хранилища данных.',
-        en: 'Grow the product around leads and requests managed through a staged pipeline. A built-in AI assistant creates tables, automations, and notifications, performs web research, and helps with documents; added OAuth MCP integration with Claude and Codex and token and data-storage monetization.',
-      },
-      {
-        ru: 'Создаю и применяю AI-Worker — процесс, который превращает issue в pull request. Разделил роли ИИ-агентов на планирование, реализацию и независимое ревью, добавил согласование плана, проверки тестами и CI и сохранил ключевые решения за человеком; использую собственную инфраструктуру Proxmox и Kubernetes для разработки и хостинга.',
-        en: 'Build and use AI-Worker, a workflow that turns an issue into a pull request. Separated AI agent roles for planning, implementation, and independent review; added plan approval, test and CI checks, and kept key decisions with a human; use my own Proxmox and Kubernetes infrastructure for development and hosting.',
-      },
-      {
-        ru: 'Разрабатываю фронтенд и серверную часть, включая GraphQL API и хранение данных в PostgreSQL. Развиваю веб-панель управления задачами и очередью, изоляцию окружений и восстановление работы после сбоев.',
-        en: 'Build the frontend and backend, including the GraphQL API and PostgreSQL persistence. Develop a web control panel for tasks and scheduling, isolated execution environments, and recovery after failures.',
+        ru: 'Отвечаю за продукт от идеи до релиза: определяю приоритеты, формулирую требования и критерии приёмки, декомпозирую задачи и довожу функциональность до работающего результата.',
+        en: 'Own the product from idea to release: set priorities, define requirements and acceptance criteria, break down tasks, and deliver working functionality.',
       },
     ],
-    links: [{ label: 'amitable.ru', href: 'https://amitable.ru/' }],
+    sections: [
+      {
+        heading: { ru: 'Данные и рабочие процессы', en: 'Data and workflows' },
+        items: [
+          {
+            ru: 'Каждый зарегистрированный пользователь становится владельцем организации: приглашает участников, назначает им роли и права доступа (RBAC). Пользователи создают рабочие пространства для работы с коллекциями документов.',
+            en: 'Each registered user becomes an organization owner, invites members, and assigns roles and permissions (RBAC). Users create workspaces to manage document collections.',
+          },
+          {
+            ru: 'Для каждой коллекции можно настроить стадийную модель и автоматизации вручную или с помощью ИИ-ассистента. Ассистент также может настроить и связать несколько коллекций внутри одного рабочего пространства.',
+            en: 'Each collection supports a stage model and automations configured manually or with an AI assistant. The assistant can also configure and link multiple collections within one workspace.',
+          },
+          {
+            ru: 'Коллекции с настроенными фильтрами можно добавлять на рабочий стол — например, чтобы видеть сделки, требующие внимания.',
+            en: 'Filtered collections can be added to the dashboard, for example to highlight deals that need attention.',
+          },
+        ],
+      },
+      {
+        heading: {
+          ru: 'Публичные интерфейсы и интеграции',
+          en: 'Public interfaces and integrations',
+        },
+        items: [
+          {
+            ru: 'Коллекцию можно опубликовать в виде каталога или формы. Посетитель каталога может добавить товары в корзину и оформить заказ.',
+            en: 'A collection can be published as a catalog or form. Catalog visitors can add products to a cart and place an order.',
+          },
+          {
+            ru: 'Для коллекции можно открыть публичный API, к которому сторонний бэкенд подключается по приватному ключу. Например, система бронирования kotikrot.ru использует коллекции Amitable для хранения и обработки заявок: владелец получает уведомление о новой записи и фиксирует статус брони в системе.',
+            en: 'A collection can expose a public API that external backends access with a private key. For example, the kotikrot.ru booking system uses Amitable collections to store and process requests: the owner receives a notification for each new entry and updates the booking status in the system.',
+          },
+          {
+            ru: 'Доступ по MCP с авторизацией через OAuth позволяет подключить ChatGPT или Claude Desktop для настройки всей системы.',
+            en: 'MCP access with OAuth authorization lets users connect ChatGPT or Claude Desktop to configure the entire system.',
+          },
+          {
+            ru: 'В планах (TBD) — создание пользовательского фронтенда для форм и каталогов с помощью ИИ: пользователь сможет описать нужный интерфейс и сгенерировать его код.',
+            en: 'Planned (TBD): AI-assisted creation of custom frontends for forms and catalogs, letting users describe the interface they need and generate its code.',
+          },
+        ],
+      },
+      {
+        heading: { ru: 'Коммуникации', en: 'Communications' },
+        items: [
+          {
+            ru: 'Реализованы интеграции с ботами Telegram и MAX. Система подсказывает, как создать и подключить бота.',
+            en: 'Integrations with Telegram and MAX bots are implemented, with in-product guidance on creating and connecting a bot.',
+          },
+          {
+            ru: 'Можно подключить неограниченное количество почтовых ящиков. Письма и вложения расходуют платное дисковое пространство.',
+            en: 'Users can connect an unlimited number of mailboxes. Emails and attachments count toward paid storage usage.',
+          },
+          {
+            ru: 'К чатам можно подключать коллекции, чтобы создавать заказы из входящих сообщений вручную или делегировать рутинные операции ИИ-помощнику.',
+            en: 'Collections can be connected to chats to create orders from incoming messages manually or delegate routine operations to an AI assistant.',
+          },
+        ],
+      },
+      {
+        heading: { ru: 'Стек и инструментарий', en: 'Stack and tooling' },
+        items: [
+          {
+            ru: 'Amitable: React и NestJS. AI-Worker: приложение на Go, спроектированное для работы в Kubernetes.',
+            en: 'Amitable: React and NestJS. AI-Worker: a Kubernetes-native Go application.',
+          },
+          {
+            ru: 'AI-Worker — автономный агент для планирования и реализации задач. Использует Git-репозиторий Forgejo для отслеживания задач, кластер Kubernetes для их выполнения и Forgejo Actions для деплоя.',
+            en: 'AI-Worker is an autonomous agent for planning and implementing tasks. It uses a Forgejo Git repository to track tasks, a Kubernetes cluster to execute them, and Forgejo Actions for deployment.',
+          },
+          {
+            ru: 'Hermes выступает супервизором AI-Worker: по командам оператора корректирует работу исполнителя и дорабатывает его.',
+            en: 'Hermes acts as the AI-Worker supervisor, adjusting its behavior and improving the execution agent in response to operator instructions.',
+          },
+        ],
+      },
+    ],
+    links: [
+      { label: 'amitable.ru', href: 'https://amitable.ru/' },
+      { label: 'kotikrot.ru', href: 'https://kotikrot.ru/' },
+    ],
   },
   {
     employer: { ru: 'Зеленый банк', en: 'Зеленый банк (Green Bank)' },

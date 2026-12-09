@@ -146,6 +146,25 @@
   font-weight: 600;
 }
 
+.cv-job__section {
+  margin-top: 24px;
+}
+
+.cv-job__section h4 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.cv-job__section ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.cv-job__section li {
+  margin: 10px 0;
+}
+
 .cv-tags {
   display: flex;
   flex-wrap: wrap;
@@ -326,6 +345,7 @@
   }
 
   .cv-capabilities li,
+  .cv-job__section li,
   .cv-references li,
   .cv-section--compact,
   .cv-job:not(:first-child) {
