@@ -39,6 +39,11 @@
   line-height: 1.4;
 }
 
+.cv-role__specialization {
+  display: block;
+  font-weight: 400;
+}
+
 .cv-summary {
   max-width: 75ch;
   margin: 24px 0 0;

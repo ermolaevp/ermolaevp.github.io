@@ -27,8 +27,12 @@ export type CvSummary = {
 export const cv = {
   name: { ru: 'Павел Ермолаев', en: 'Pavel Ermolaev' },
   role: {
-    ru: 'Product Builder / Технический Product Owner · B2B SaaS и AI',
-    en: 'Product Builder / Technical Product Owner · B2B SaaS & AI',
+    ru: 'Product Builder / Технический Product Owner',
+    en: 'Product Builder / Technical Product Owner',
+  },
+  specialization: {
+    ru: 'B2B SaaS и AI',
+    en: 'B2B SaaS & AI',
   },
   summary: {
     beforeLink: {

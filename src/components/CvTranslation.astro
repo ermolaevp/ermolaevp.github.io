@@ -54,7 +54,10 @@ const referencesId = `cv-references-${locale}`
     <div class="cv-header__main">
       <div class="cv-header__info">
         <h1 id={`cv-name-${locale}`}>{cv.name[locale]}</h1>
-        <p class="cv-role">{cv.role[locale]}</p>
+        <p class="cv-role">
+          {cv.role[locale]}
+          <span class="cv-role__specialization">{cv.specialization[locale]}</span>
+        </p>
         <ul class="cv-links cv-contacts" aria-label={copy.contacts}>
           {
             cv.contacts.map(({ label, href }) => (
