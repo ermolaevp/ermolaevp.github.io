@@ -23,8 +23,8 @@ export function buildCvMetadata(locale: Locale): CvMetadata {
   const description = getSummaryText(locale)
   const title =
     locale === 'ru'
-      ? `${cv.name.ru} — Product Builder | Резюме`
-      : `${cv.name.en} — Product Builder | CV`
+      ? `${cv.name.ru} — Product Builder / Технический Product Owner | Резюме`
+      : `${cv.name.en} — Product Builder / Technical Product Owner | CV`
   const canonicalUrl = `${siteUrl}/`
 
   return {
