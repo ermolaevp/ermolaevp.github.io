@@ -122,10 +122,13 @@ html[data-locale='en'] [data-language-link='en'] {
   flex: 0 0 auto;
   border: 1px solid var(--site-border);
   border-radius: 999px;
-  padding: 12px 18px;
+  padding: 8px 13px;
   background: #fff;
   color: var(--site-foreground);
+  font-size: 0.78rem;
   font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
 }
 
 .cv-print-button:hover {
