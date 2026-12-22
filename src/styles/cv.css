@@ -142,6 +142,10 @@
   font-weight: 650;
 }
 
+.cv-job__body {
+  min-width: 0;
+}
+
 .cv-job__body > p {
   margin: 14px 0;
 }
@@ -255,7 +259,8 @@
 
   html[data-locale='ru'] [data-cv-locale='en'],
   html[data-locale='en'] [data-cv-locale='ru'],
-  .cv-toolbar {
+  .cv-toolbar,
+  .hire-me {
     display: none !important;
   }
 

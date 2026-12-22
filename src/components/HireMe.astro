@@ -1,0 +1,91 @@
+---
+import type { Locale } from '../lib/locale'
+import '../styles/hire-me.css'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const ru = locale === 'ru'
+const copy = ru
+  ? {
+      eyebrow: 'Hire me',
+      title: 'Готов обсудить вашу задачу',
+      lead: 'Выберите время на ближайшие 7 дней — откроется письмо для записи.',
+      durationLabel: 'Длительность встречи',
+      duration30: '30 мин',
+      duration60: '1 час',
+      timezone: 'МСК · UTC+3',
+      daysLabel: 'Выберите день',
+      slotsLabel: 'Свободное время',
+      empty: 'На этот день свободных слотов больше нет.',
+      noscript: 'Для выбора слота нужен JavaScript. Напишите напрямую:',
+    }
+  : {
+      eyebrow: 'Hire me',
+      title: 'Let’s discuss your product challenge',
+      lead: 'Pick a time in the next 7 days to open a prefilled email.',
+      durationLabel: 'Meeting duration',
+      duration30: '30 min',
+      duration60: '1 hour',
+      timezone: 'Moscow time · UTC+3',
+      daysLabel: 'Choose a day',
+      slotsLabel: 'Available times',
+      empty: 'There are no available slots left on this day.',
+      noscript: 'JavaScript is required to pick a slot. Email directly:',
+    }
+const headingId = `hire-me-title-${locale}`
+---
+
+<section
+  class="hire-me"
+  id={`hire-me-${locale}`}
+  data-hire-me
+  data-hire-me-locale={locale}
+  data-empty-message={copy.empty}
+  aria-labelledby={headingId}
+>
+  <div class="hire-me__intro">
+    <p class="hire-me__eyebrow">{copy.eyebrow}</p>
+    <h4 id={headingId}>{copy.title}</h4>
+    <p class="hire-me__lead">{copy.lead}</p>
+  </div>
+  <div class="hire-me__panel">
+    <div class="hire-me__topline">
+      <div
+        class="hire-me__duration"
+        role="group"
+        aria-label={copy.durationLabel}
+      >
+        <button type="button" data-hire-me-duration="30" aria-pressed="true"
+          >{copy.duration30}</button
+        ><button type="button" data-hire-me-duration="60" aria-pressed="false"
+          >{copy.duration60}</button
+        >
+      </div>
+      <p class="hire-me__timezone">{copy.timezone}</p>
+    </div>
+    <div
+      class="hire-me__days"
+      role="group"
+      aria-label={copy.daysLabel}
+      data-hire-me-days
+    >
+    </div>
+    <div
+      class="hire-me__slots"
+      role="group"
+      aria-label={copy.slotsLabel}
+      aria-live="polite"
+      data-hire-me-slots
+    >
+    </div>
+    <noscript>
+      <p class="hire-me__fallback">
+        {copy.noscript}
+        <a href="mailto:pavel@amitable.ru">pavel@amitable.ru</a>
+      </p>
+    </noscript>
+  </div>
+</section>

@@ -1,6 +1,7 @@
 ---
 import { cv, cvJobs } from '../data/cv'
 import ExperienceGallery from './ExperienceGallery.astro'
+import HireMe from './HireMe.astro'
 import type { Locale } from '../lib/locale'
 import '../styles/cv.css'
 
@@ -56,7 +57,9 @@ const referencesId = `cv-references-${locale}`
         <h1 id={`cv-name-${locale}`}>{cv.name[locale]}</h1>
         <p class="cv-role">
           {cv.role[locale]}
-          <span class="cv-role__specialization">{cv.specialization[locale]}</span>
+          <span class="cv-role__specialization"
+            >{cv.specialization[locale]}</span
+          >
         </p>
         <ul class="cv-links cv-contacts" aria-label={copy.contacts}>
           {
@@ -67,11 +70,15 @@ const referencesId = `cv-references-${locale}`
             ))
           }
         </ul>
-        <p class="cv-summary">
-          {summary.beforeLink[locale]}<a href={summary.blogHref[locale]}
-            >{summary.linkText[locale]}</a
-          >{summary.afterLink[locale]}
-        </p>
+        <p class="cv-summary">{summary[locale]}</p>
+        <ul
+          class="cv-tags"
+          aria-label={locale === 'ru' ? 'Формат работы' : 'Work preferences'}
+        >
+          <li>full time</li>
+          <li>{locale === 'ru' ? 'гибрид' : 'hybrid'}</li>
+          <li>{locale === 'ru' ? 'Москва' : 'Moscow'}</li>
+        </ul>
       </div>
       <img
         class="cv-portrait"
@@ -82,6 +89,7 @@ const referencesId = `cv-references-${locale}`
         fetchpriority="high"
       />
     </div>
+    <HireMe locale={locale} />
   </header>
 
   <section class="cv-section" aria-labelledby={experienceId}>

@@ -47,14 +47,9 @@ describe('localized metadata', () => {
     }
   })
 
-  it('uses absolute localized Amitable blog URLs', () => {
-    expect(cv.summary.blogHref).toEqual({
-      ru: 'https://amitable.ru/blog/',
-      en: 'https://amitable.ru/en/blog/',
-    })
+  it('uses the localized CV summary as the description', () => {
     for (const locale of ['ru', 'en'] as const) {
-      expect(cv.summary.blogHref[locale]).toMatch(/^https:\/\//)
-      expect(getSummaryText(locale)).toContain(cv.summary.linkText[locale])
+      expect(getSummaryText(locale)).toBe(cv.summary[locale])
     }
   })
 })

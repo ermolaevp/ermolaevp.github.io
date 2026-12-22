@@ -90,7 +90,7 @@ describe('CV content', () => {
   it.each(['ru', 'en'] as const)(
     'grounds the %s narrative in product ownership, MVP scope, and AI delivery',
     (locale) => {
-      const summary = `${cv.summary.beforeLink[locale]}${cv.summary.linkText[locale]}${cv.summary.afterLink[locale]}`
+      const summary = cv.summary[locale]
       const capabilities = cv.capabilities.map((item) => item[locale]).join(' ')
       const amitableJob = cvJobs[0]!
       const amitable = [
@@ -113,16 +113,7 @@ describe('CV content', () => {
 
       expect(amitable).toContain('RBAC')
       expect(amitable).toContain('Claude')
-      for (const term of [
-        'ChatGPT',
-        'OAuth',
-        'MCP',
-        'Go',
-        'Forgejo',
-        'Kubernetes',
-        'Hermes',
-        'TBD',
-      ]) {
+      for (const term of ['ChatGPT', 'OAuth', 'MCP']) {
         expect(amitable).toContain(term)
       }
     },

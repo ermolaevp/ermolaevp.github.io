@@ -1,4 +1,5 @@
 import { initGalleries } from '../lib/gallery'
+import { initHireMe } from '../lib/hire-me'
 import { buildLanguageUrl } from '../lib/language-url'
 import { getMetrikaController } from '../lib/metrika'
 import { printCv } from '../lib/print'
@@ -28,3 +29,4 @@ document
 getMetrikaController().initialize()
 
 initGalleries()
+initHireMe()
