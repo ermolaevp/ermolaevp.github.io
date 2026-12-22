@@ -2,7 +2,7 @@ import type { Locale } from './locale'
 
 export const HIRE_ME_EMAIL = 'pavel@amitable.ru'
 export const MOSCOW_OFFSET_MINUTES = 180
-export const CALENDAR_DAYS = 14
+export const CALENDAR_DAYS = 7
 export const DAY_START_MINUTES = 9 * 60
 export const DAY_END_MINUTES = 20 * 60
 
@@ -121,10 +121,6 @@ export function buildCalendarDays(now: Date, locale: Locale): CalendarDay[] {
     const date = new Date(start.getTime() + offset * 24 * 60 * 60 * 1000)
     const weekday = date.getUTCDay()
 
-    if (weekday === 0 || weekday === 6) {
-      continue
-    }
-
     const year = date.getUTCFullYear()
     const month = date.getUTCMonth() + 1
     const dayOfMonth = date.getUTCDate()
@@ -204,7 +200,10 @@ export function buildSlots(
 export function buildMailto(locale: Locale, slotLabel: string): string {
   const subject =
     locale === 'ru' ? `собеседование ${slotLabel}` : `interview ${slotLabel}`
-  const body = locale === 'ru' ? 'компания: ' : 'company: '
+  const body =
+    locale === 'ru'
+      ? 'компания: \nссылка на zoom: \nтелефон для связи: '
+      : 'company: \nzoom link: \ncontact phone: '
 
   return `mailto:${HIRE_ME_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }

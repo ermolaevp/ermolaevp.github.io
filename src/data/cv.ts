@@ -16,13 +16,6 @@ type CvJob = {
   links?: Array<{ label: string; href: string }>
 }
 
-export type CvSummary = {
-  beforeLink: Record<Locale, string>
-  afterLink: Record<Locale, string>
-  linkText: Record<Locale, string>
-  blogHref: Record<Locale, string>
-}
-
 // Product builder CV based on the original resume and current experience.
 export const cv = {
   name: { ru: 'Павел Ермолаев', en: 'Pavel Ermolaev' },
@@ -35,23 +28,9 @@ export const cv = {
     en: 'B2B SaaS & AI',
   },
   summary: {
-    beforeLink: {
-      ru: 'Создаю и развиваю B2B SaaS и CRM — от идеи и определения MVP до релиза и первых клиентов. Соединяю продуктовую работу с разработкой: определяю приоритеты, формулирую требования и довожу функции до работающего результата. Выстраиваю разработку с ИИ-агентами. Есть опыт запуска CRM с нуля, руководства фронтенд-командой и работы в международных командах. О продукте и разработке пишу в ',
-      en: 'I build and grow B2B SaaS and CRM products, from the idea and MVP definition to release and the first customers. I combine product ownership with development: set priorities, define requirements, and deliver working features. I organize development with AI agents. My experience includes launching a CRM from scratch, leading a frontend team, and working in international teams. I write about product and development on the ',
-    },
-    linkText: {
-      ru: 'блоге',
-      en: 'blog',
-    },
-    blogHref: {
-      ru: 'https://amitable.ru/blog/',
-      en: 'https://amitable.ru/en/blog/',
-    },
-    afterLink: {
-      ru: '.',
-      en: '.',
-    },
-  } satisfies CvSummary,
+    ru: 'Создаю и развиваю B2B SaaS и CRM — от идеи и определения MVP до релиза и первых клиентов. Соединяю продуктовую работу с разработкой: определяю приоритеты, формулирую требования и довожу функции до работающего результата. Выстраиваю разработку с ИИ-агентами. Есть опыт запуска CRM с нуля, руководства фронтенд-командой и работы в международных командах.',
+    en: 'I build and grow B2B SaaS and CRM products, from the idea and MVP definition to release and the first customers. I combine product ownership with development: set priorities, define requirements, and deliver working features. I organize development with AI agents. My experience includes launching a CRM from scratch, leading a frontend team, and working in international teams.',
+  } satisfies LocalizedText,
   contacts: [
     {
       label: 'Email · pavel@amitable.ru',
@@ -226,8 +205,8 @@ export const cvJobs: Array<CvJob> = [
             en: 'MCP access with OAuth authorization lets users connect ChatGPT or Claude Desktop to configure the entire system.',
           },
           {
-            ru: 'В планах (TBD) — создание пользовательского фронтенда для форм и каталогов с помощью ИИ: пользователь сможет описать нужный интерфейс и сгенерировать его код.',
-            en: 'Planned (TBD): AI-assisted creation of custom frontends for forms and catalogs, letting users describe the interface they need and generate its code.',
+            ru: 'Реализовал создание пользовательского фронтенда для форм и каталогов с помощью ИИ: пользователь описывает нужный интерфейс и генерирует его код.',
+            en: 'Implemented AI-assisted creation of custom frontends for forms and catalogs: users describe the interface they need and generate its code.',
           },
         ],
       },
@@ -245,23 +224,6 @@ export const cvJobs: Array<CvJob> = [
           {
             ru: 'К чатам можно подключать коллекции, чтобы создавать заказы из входящих сообщений вручную или делегировать рутинные операции ИИ-помощнику.',
             en: 'Collections can be connected to chats to create orders from incoming messages manually or delegate routine operations to an AI assistant.',
-          },
-        ],
-      },
-      {
-        heading: { ru: 'Стек и инструментарий', en: 'Stack and tooling' },
-        items: [
-          {
-            ru: 'Amitable: React и NestJS. AI-Worker: приложение на Go, спроектированное для работы в Kubernetes.',
-            en: 'Amitable: React and NestJS. AI-Worker: a Kubernetes-native Go application.',
-          },
-          {
-            ru: 'AI-Worker — автономный агент для планирования и реализации задач. Использует Git-репозиторий Forgejo для отслеживания задач, кластер Kubernetes для их выполнения и Forgejo Actions для деплоя.',
-            en: 'AI-Worker is an autonomous agent for planning and implementing tasks. It uses a Forgejo Git repository to track tasks, a Kubernetes cluster to execute them, and Forgejo Actions for deployment.',
-          },
-          {
-            ru: 'Hermes выступает супервизором AI-Worker: по командам оператора корректирует работу исполнителя и дорабатывает его.',
-            en: 'Hermes acts as the AI-Worker supervisor, adjusting its behavior and improving the execution agent in response to operator instructions.',
           },
         ],
       },

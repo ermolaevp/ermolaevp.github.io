@@ -81,10 +81,12 @@ for (const locale of ['ru', 'en']) {
   }
   const hireMe = galleryDocument.getElementById(`hire-me-${locale}`)
   assert.ok(hireMe, `missing ${locale} hire me component`)
-  assert.ok(
-    gallery.compareDocumentPosition(hireMe) &
-      galleryDocument.defaultView.Node.DOCUMENT_POSITION_FOLLOWING,
-    `${locale} hire me component must follow the gallery`,
+  assert.equal(
+    galleryDocument.querySelector(
+      `[data-cv-locale="${locale}"] .cv-header__main`,
+    )?.nextElementSibling,
+    hireMe,
+    `${locale} hire me component must immediately follow the header main`,
   )
   assert.equal(
     hireMe.querySelectorAll('[data-hire-me-duration]').length,
@@ -103,8 +105,6 @@ assert.match(html, /data-cv-locale="ru"/)
 assert.match(html, /data-cv-locale="en"/)
 assert.match(html, /href="\/"/)
 assert.match(html, /href="\/\?lang=en"/)
-assert.match(html, /https:\/\/amitable\.ru\/blog\//)
-assert.match(html, /https:\/\/amitable\.ru\/en\/blog\//)
 assert.doesNotMatch(html, /\/legal\//)
 assert.doesNotMatch(html, /\/pricing\//)
 

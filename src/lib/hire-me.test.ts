@@ -22,20 +22,17 @@ function mountHireMe(locale: 'ru' | 'en' = 'ru'): HTMLElement {
 }
 
 describe('hire me calendar', () => {
-  it('builds the next 14 calendar days with weekdays only across month and year boundaries', () => {
-    const days = buildCalendarDays(new Date('2026-12-19T10:00:00Z'), 'ru')
+  it('includes seven consecutive days with weekends and holidays across year boundaries', () => {
+    const days = buildCalendarDays(new Date('2026-12-28T10:00:00Z'), 'ru')
 
     expect(days.map((day) => day.key)).toEqual([
-      '2026-12-21',
-      '2026-12-22',
-      '2026-12-23',
-      '2026-12-24',
-      '2026-12-25',
       '2026-12-28',
       '2026-12-29',
       '2026-12-30',
       '2026-12-31',
       '2027-01-01',
+      '2027-01-02',
+      '2027-01-03',
     ])
     expect(days[0]).toMatchObject({
       weekdayShort: 'пн',
@@ -43,8 +40,8 @@ describe('hire me calendar', () => {
     })
     expect(days.at(-1)).toMatchObject({
       year: 2027,
-      dayOfMonth: 1,
-      weekdayShort: 'пт',
+      dayOfMonth: 3,
+      weekdayShort: 'вс',
       monthShort: 'янв',
     })
   })
@@ -108,11 +105,15 @@ describe('hire me calendar', () => {
     expect(russianUrl.searchParams.get('subject')).toBe(
       `собеседование ${russianLabel}`,
     )
-    expect(russianUrl.searchParams.get('body')).toBe('компания: ')
+    expect(russianUrl.searchParams.get('body')).toBe(
+      'компания: \nссылка на zoom: \nтелефон для связи: ',
+    )
     expect(englishUrl.searchParams.get('subject')).toBe(
       `interview ${englishLabel}`,
     )
-    expect(englishUrl.searchParams.get('body')).toBe('company: ')
+    expect(englishUrl.searchParams.get('body')).toBe(
+      'company: \nzoom link: \ncontact phone: ',
+    )
   })
 })
 
@@ -123,7 +124,7 @@ describe('hire me interactions', () => {
 
     const days =
       document.querySelectorAll<HTMLButtonElement>('[data-hire-me-day]')
-    expect(days).toHaveLength(10)
+    expect(days).toHaveLength(7)
     expect(
       document
         .querySelector('[data-hire-me-day="2026-12-21"]')
@@ -200,7 +201,7 @@ describe('hire me interactions', () => {
     initHireMe(document, () => new Date('2026-12-21T06:10:00Z'))
     initHireMe(document, () => new Date('2026-12-21T06:10:00Z'))
 
-    expect(document.querySelectorAll('[data-hire-me-day]')).toHaveLength(10)
+    expect(document.querySelectorAll('[data-hire-me-day]')).toHaveLength(7)
     expect(document.querySelectorAll('.hire-me__slot')).toHaveLength(21)
   })
 })

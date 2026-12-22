@@ -70,11 +70,15 @@ const referencesId = `cv-references-${locale}`
             ))
           }
         </ul>
-        <p class="cv-summary">
-          {summary.beforeLink[locale]}<a href={summary.blogHref[locale]}
-            >{summary.linkText[locale]}</a
-          >{summary.afterLink[locale]}
-        </p>
+        <p class="cv-summary">{summary[locale]}</p>
+        <ul
+          class="cv-tags"
+          aria-label={locale === 'ru' ? 'Формат работы' : 'Work preferences'}
+        >
+          <li>full time</li>
+          <li>{locale === 'ru' ? 'гибрид' : 'hybrid'}</li>
+          <li>{locale === 'ru' ? 'Москва' : 'Moscow'}</li>
+        </ul>
       </div>
       <img
         class="cv-portrait"
@@ -85,6 +89,7 @@ const referencesId = `cv-references-${locale}`
         fetchpriority="high"
       />
     </div>
+    <HireMe locale={locale} />
   </header>
 
   <section class="cv-section" aria-labelledby={experienceId}>
@@ -123,10 +128,7 @@ const referencesId = `cv-references-${locale}`
                 </section>
               ))}
               {job.gallery && (
-                <>
-                  <ExperienceGallery items={job.gallery} locale={locale} />
-                  <HireMe locale={locale} />
-                </>
+                <ExperienceGallery items={job.gallery} locale={locale} />
               )}
               {job.links && (
                 <ul class="cv-links">

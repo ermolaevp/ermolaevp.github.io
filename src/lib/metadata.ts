@@ -14,9 +14,7 @@ export type CvMetadata = {
 export const portraitUrl = `${siteUrl}/cv/pavel-ermolaev.jpg`
 
 export function getSummaryText(locale: Locale): string {
-  const { beforeLink, linkText, afterLink } = cv.summary
-
-  return `${beforeLink[locale]}${linkText[locale]}${afterLink[locale]}`
+  return cv.summary[locale]
 }
 
 export function buildCvMetadata(locale: Locale): CvMetadata {
