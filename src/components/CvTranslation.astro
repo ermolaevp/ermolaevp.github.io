@@ -1,6 +1,7 @@
 ---
 import { cv, cvJobs } from '../data/cv'
 import ExperienceGallery from './ExperienceGallery.astro'
+import HireMe from './HireMe.astro'
 import type { Locale } from '../lib/locale'
 import '../styles/cv.css'
 
@@ -56,7 +57,9 @@ const referencesId = `cv-references-${locale}`
         <h1 id={`cv-name-${locale}`}>{cv.name[locale]}</h1>
         <p class="cv-role">
           {cv.role[locale]}
-          <span class="cv-role__specialization">{cv.specialization[locale]}</span>
+          <span class="cv-role__specialization"
+            >{cv.specialization[locale]}</span
+          >
         </p>
         <ul class="cv-links cv-contacts" aria-label={copy.contacts}>
           {
@@ -120,7 +123,10 @@ const referencesId = `cv-references-${locale}`
                 </section>
               ))}
               {job.gallery && (
-                <ExperienceGallery items={job.gallery} locale={locale} />
+                <>
+                  <ExperienceGallery items={job.gallery} locale={locale} />
+                  <HireMe locale={locale} />
+                </>
               )}
               {job.links && (
                 <ul class="cv-links">

@@ -79,6 +79,23 @@ for (const locale of ['ru', 'en']) {
       'missing screenshot alt text',
     )
   }
+  const hireMe = galleryDocument.getElementById(`hire-me-${locale}`)
+  assert.ok(hireMe, `missing ${locale} hire me component`)
+  assert.ok(
+    gallery.compareDocumentPosition(hireMe) &
+      galleryDocument.defaultView.Node.DOCUMENT_POSITION_FOLLOWING,
+    `${locale} hire me component must follow the gallery`,
+  )
+  assert.equal(
+    hireMe.querySelectorAll('[data-hire-me-duration]').length,
+    2,
+    `expected two ${locale} duration options`,
+  )
+  assert.ok(
+    hireMe.querySelector('[data-hire-me-days]') &&
+      hireMe.querySelector('[data-hire-me-slots]'),
+    `missing ${locale} hire me calendar containers`,
+  )
 }
 
 assert.match(html, /<html[^>]*lang="ru"[^>]*data-locale="ru"/)
@@ -132,6 +149,10 @@ assert.ok(
   printCss.includes('.cv-toolbar'),
   'print styles must hide the language and print controls',
 )
+assert.ok(
+  printCss.includes('.hire-me'),
+  'print styles must hide the hire me scheduler',
+)
 assert.ok(css.includes('.cv-portrait'), 'CV portrait styles are missing')
 
 assert.ok(javascript.includes('44405575'), 'Metrika counter is not bundled')
@@ -141,6 +162,10 @@ assert.ok(
 )
 assert.ok(javascript.includes('webvisor'), 'Metrika options are not bundled')
 assert.ok(javascript.includes('print_cv'), 'print_cv goal is not bundled')
+assert.ok(
+  javascript.includes('собеседование'),
+  'hire me email template is not bundled',
+)
 
 const russian = metadataFor(parseDocument(html, 'https://ermolaevp.github.io/'))
 assert.equal(russian.lang, 'ru')
